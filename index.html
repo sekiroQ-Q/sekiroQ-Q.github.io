@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gaurav Kumar — Generative AI & Diffusion Research</title>
+<meta name="description" content="Gaurav Kumar, B.Tech Data Science & AI at IIT Roorkee. Diffusion distillation, generative AI and computer vision.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="field" aria-hidden="true"></canvas>
+<header class="nav"><span class="mono">sekiroQ-Q<span class="c">/</span>diffusion</span>
+<nav><a href="#research">research</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="#honors">honors</a></nav></header>
+
+<section class="hero" id="top">
+  <p class="mono tag">reverse diffusion · t = T → 0</p>
+  <h1>Gaurav Kumar</h1>
+  <p class="lead">B.Tech in Data Science &amp; Artificial Intelligence @ IIT Roorkee (2024–2028) | Generative AI, Diffusion Distillation &amp; Computer Vision Researcher</p>
+  <div class="links">
+    <a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://codeforces.com/profile/_gaurav.K.J__" target="_blank" rel="noopener">Codeforces · _gaurav.K.J__</a>
+    <a href="https://github.com/dsgiitr" target="_blank" rel="noopener">DSG IIT Roorkee · Core Member</a>
+  </div>
+  <div class="panel mono" id="panel">
+    <div class="eq" id="eq1">x<sub>t</sub> = √ᾱ<sub>t</sub>·x<sub>0</sub> + √(1−ᾱ<sub>t</sub>)·ε</div>
+    <div class="eq" id="eq2">∇<sub>x<sub>t</sub></sub> log p<sub>t</sub>(x<sub>t</sub>)</div>
+    <div class="stats"><span>t = <b id="tv">1000</b></span><span>ᾱ = <b id="av">0.000</b></span><span>SNR = <b id="sv">0.00</b></span></div>
+    <label class="sl"><span>t = 1000</span><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Diffusion timestep t"><span>t = 0</span></label>
+    <button id="play" class="mono">▶ denoise</button>
+  </div>
+  <p class="mono hint">scroll or scrub the slider ↓</p>
+</section>
+
+<main>
+<section id="research" class="step"><h2><i class="mono">01</i> Selected Research &amp; Publications</h2>
+<div class="grid">
+<article class="card"><h3>B-DENSE: Branching For Dense Ensemble Network Supervision Efficiency</h3><p class="mono meta">ICLR 2026 · DeLTa Workshop</p><p>Engineered the multi-GPU PyTorch codebase for multi-branch diffusion trajectory alignment.</p></article>
+<article class="card"><h3>Timestep-Adaptive Distillation (TSA Loss)</h3><p class="mono meta">Score Identity Distillation</p><p>Formulated a Timestep-Stratified Adversarial loss to address non-uniform teacher error propagation in Score Identity Distillation.</p></article>
+<article class="card"><h3>AdaGAM: Adaptive Geometric Affine Module</h3><p class="mono meta">3D point clouds · interactive demo</p><p>3D point cloud robustness architecture with an interactive web demo.</p></article>
+</div></section>
+
+<section id="projects" class="step"><h2><i class="mono">02</i> Featured Engineering Projects</h2>
+<div class="grid">
+<article class="card"><h3>FusionRL-X</h3><p class="mono meta">Deep RL · Portfolio optimisation</p><p>Risk-adjusted Deep RL portfolio framework fusing three specialised PPO agents (Log Return, Differential Sharpe Ratio, Maximum Drawdown) via a Transformer + bilinear asset scoring head. <b>55.45%</b> cumulative return, <b>0.615</b> Sharpe on 29 DJIA stocks.</p></article>
+<article class="card"><h3>ControlPlane.ai</h3><p class="mono meta">AI observability &amp; guardrails</p><p>Real-time observability and guardrail gateway combining Opir, SafeGPT, BiasFilter, GPT Semantic Cache and RouteLLM.</p></article>
+<article class="card"><h3>Sub-2M Parameter GPT Speedrun</h3><p class="mono meta">PyTorch · 2,000-step budget</p><p>Optimised a sub-2M parameter language model, reducing dev BPB from <b>2.3718</b> to <b>2.207</b>.</p></article>
+<article class="card"><h3>3D CT Reconstruction Engine</h3><p class="mono meta">CUDA · C++ · OpenMP</p><p>SART algorithm in CUDA-accelerated Python (ASTRA Toolbox) and multi-threaded C++ with OpenMP.</p></article>
+<article class="card"><h3>Satellite LULC &amp; NDVI Pipeline</h3><p class="mono meta">U-Net · Landsat 8/9</p><p>U-Net segmentation achieving <b>92.13%</b> pixel accuracy and <b>0.823</b> Macro-F1.</p></article>
+</div></section>
+
+<section id="experience" class="step"><h2><i class="mono">03</i> Experience &amp; Leadership</h2>
+<div class="grid two">
+<article class="card"><h3>Incoming Data Scientist Intern — SLB</h3><p class="mono meta">Summer 2027</p></article>
+<article class="card"><h3>Core Member — Data Science Group (DSG), IIT Roorkee</h3><p class="mono meta">Feb 2025 – Present</p><p>Organising workshops, hackathons (<i>Cosmic Classifier</i>) and research publications; maintaining <a href="https://github.com/dsgiitr/dsg-website" target="_blank" rel="noopener">dsgiitr/dsg-website</a>.</p></article>
+</div></section>
+
+<section id="honors" class="step"><h2><i class="mono">04</i> Honors &amp; Competitive Programming</h2>
+<ul class="card list">
+<li>Top 10 Finalist — Expedia Group Campus Hackathon 2026</li>
+<li>Top 250 Finalist — Microsoft AI Unlocked Hackathon (Trustworthy AI track)</li>
+<li>Global Rank 449 — Educational Codeforces Round 191 (Div. 2)</li>
+<li>JEE Advanced AIR 2264</li>
+</ul></section>
+
+<section id="skills" class="step"><h2><i class="mono">05</i> Skills Matrix</h2>
+<div class="chips mono"><span>PyTorch (Multi-GPU / Distributed)</span><span>Diffusion &amp; Flow Matching</span><span>Deep RL</span><span>Python</span><span>C++</span><span>CUDA</span><span>Hugging Face</span><span>LaTeX/TikZ</span><span>Git</span></div></section>
+</main>
+<footer class="mono">x<sub>0</sub> reached · © 2026 Gaurav Kumar · <a href="https://github.com/sekiroQ-Q">github.com/sekiroQ-Q</a></footer>
+<script src="main.js"></script>
+</body>
+</html>

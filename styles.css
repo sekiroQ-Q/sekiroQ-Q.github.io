@@ -10,7 +10,7 @@ a{color:var(--ac);text-decoration:none}a:hover{text-decoration:underline}
 .nav nav a{margin-left:18px;color:var(--mut)}.nav nav a:hover{color:var(--fg)}.c{color:var(--ac)}
 .hero,main,footer{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 5vw}
 .hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:80px}
-.portrait{width:112px;height:112px;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.14);margin-bottom:22px;background:#14161c}
+.portrait{width:128px;height:128px;aspect-ratio:1;border-radius:50%;object-fit:cover;border:1px solid rgba(255,255,255,.14);margin-bottom:22px;background:#14161c}
 .tag{color:var(--mut);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin:0}
 h1{font:700 clamp(44px,9vw,96px)/1 'Space Grotesk',sans-serif;margin:.2em 0;color:var(--fg)}
 .lead{max-width:680px;color:var(--mut);font-size:clamp(15px,2vw,19px)}
@@ -41,4 +41,5 @@ footer{padding:80px 5vw 40px;color:var(--mut);font-size:12px;text-align:center}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;user-select:none}
 .noisy .w{display:inline-block;white-space:nowrap}
 .dn{transition:opacity .15s linear}
+@media(max-width:600px){.portrait{width:96px;height:96px;margin-bottom:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

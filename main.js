@@ -231,10 +231,11 @@
       });
       sticky.forEach(h => h.style.position = '');
     }
-    // Scroll only starts the process; time runs it. Once a block's top passes the
-    // trigger line it denoises from t = 1 to 0 over ~DUR ms, even if scrolling stops.
-    // Once it is back below the fold it is re-noised the same way, ready to replay.
-    const TRIG = .9, DUR = 1600;
+    // Scroll only starts the process; time runs it. As soon as a block's top enters
+    // the viewport it denoises from t = 1 to 0 over ~DUR ms, even if scrolling stops,
+    // so nothing on screen is left in static. Once it is back below the fold it is
+    // re-noised the same way, ready to replay.
+    const TRIG = .97, DUR = 1600;
     let last = 0;
     function draw(time) {
       queued = false;
@@ -279,6 +280,10 @@
       addEventListener('resize', () => { size(); measure(); queue(); });
       // body height changes whenever anything above a block moves it (e.g. the hero readout wrapping)
       new ResizeObserver(() => { measure(); queue(); }).observe(document.body);
+      // a late web font or image can move text without changing the page height
+      const again = () => { measure(); queue(); };
+      document.fonts?.addEventListener?.('loadingdone', again);
+      addEventListener('load', again);
     }
     return {
       start, retheme,

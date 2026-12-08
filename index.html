@@ -5,85 +5,198 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gaurav Kumar — Generative AI & Diffusion Research</title>
 <meta name="description" content="Gaurav Kumar, B.Tech Data Science & AI at IIT Roorkee. Diffusion distillation, generative AI and computer vision.">
+<meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌌</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="field" aria-hidden="true"></canvas>
-<header class="nav"><span class="mono">sekiroQ-Q<span class="c">/</span>latent</span>
-<nav><a href="#research">research</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="#honors">honors</a><a href="#contact">contact</a></nav></header>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="Gaurav Kumar, back to top">GK<span class="c">.</span></a>
+  <button class="menu mono" id="menu" type="button" aria-expanded="false" aria-controls="menu-links" hidden>menu</button>
+  <nav id="menu-links" aria-label="Sections">
+    <a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a>
+  </nav>
+</header>
 
 <section class="hero" id="top">
-  <img class="portrait" src="assets/photo.jpg" alt="Portrait of Gaurav Kumar" width="128" height="128">
-  <p class="mono tag">latent space · contrastive embedding</p>
-  <h1>Gaurav Kumar</h1>
-  <p class="lead">B.Tech in Data Science &amp; Artificial Intelligence @ IIT Roorkee (2024–2028) | Generative AI, Diffusion Distillation &amp; Computer Vision Researcher</p>
-  <div class="links">
-    <a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub</a>
-    <a href="https://linkedin.com/in/gaurav-kumar-813346330/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="mailto:gaurav2204kumar@gmail.com">Email</a>
-    <a href="https://codeforces.com/profile/_gaurav.K.J__" target="_blank" rel="noopener">Codeforces · _gaurav.K.J__</a>
-    <a href="https://dsgiitr.in/" target="_blank" rel="noopener">DSG IIT Roorkee · Core Member</a>
+  <div class="hero-id">
+    <img class="portrait" src="assets/photo.jpg" alt="Portrait of Gaurav Kumar" width="112" height="112">
+    <p class="eyebrow mono">IIT Roorkee <span class="dot">·</span> Data Science &amp; AI <span class="nw"><span class="dot">·</span> 2024–2028</span></p>
   </div>
-  <div class="panel mono" id="panel">
+  <h1>Gaurav <em>Kumar</em></h1>
+  <p class="lead">Generative AI, diffusion distillation &amp; computer vision researcher. B.Tech in Data Science &amp; Artificial Intelligence at IIT Roorkee.</p>
+  <ul class="links" aria-label="Profiles">
+    <li><a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub <span class="ar" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://linkedin.com/in/gaurav-kumar-813346330/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></li>
+    <li><a href="mailto:gaurav2204kumar@gmail.com">Email <span class="ar" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://codeforces.com/profile/_gaurav.K.J__" target="_blank" rel="noopener">Codeforces · _gaurav.K.J__ <span class="ar" aria-hidden="true">↗</span></a></li>
+    <li><a href="https://dsgiitr.in/" target="_blank" rel="noopener">DSG IIT Roorkee · Core Member <span class="ar" aria-hidden="true">↗</span></a></li>
+  </ul>
+  <figure class="panel mono" id="panel">
+    <figcaption><span>fig. 0</span> contrastive training of the space behind this page</figcaption>
     <div class="eq" id="eq1">ℒ = −log e<sup>s(z<sub>i</sub>,z<sub>j</sub>)/τ</sup> / Σ<sub>k</sub> e<sup>s(z<sub>i</sub>,z<sub>k</sub>)/τ</sup></div>
     <div class="eq" id="eq2">s(u,v) = u<sup>⊤</sup>v / ‖u‖‖v‖</div>
-    <div class="stats"><span>epoch = <b id="ev">0</b></span><span>ℒ<sub>InfoNCE</sub> = <b id="lv">0.000</b></span></div>
-    <div class="stats"><span>query → <b id="qv">hover the space</b></span></div>
-    <label class="sl"><span>init</span><input id="ep" type="range" min="0" max="100" step="0.1" value="0" aria-label="Training epoch"><span>epoch 100</span></label>
-    <button id="play" class="mono">▶ train</button>
-  </div>
-  <p class="mono hint">move your cursor through the embedding space</p>
+    <div class="stats"><span>epoch <b id="ev">0</b></span><span>ℒ<sub>InfoNCE</sub> <b id="lv">0.000</b></span><span>query → <b id="qv">hover the space</b></span></div>
+    <div class="ctl">
+      <button id="play" class="mono" type="button">▶ train</button>
+      <label class="sl"><span>init</span><input id="ep" type="range" min="0" max="100" step="0.1" value="0" aria-label="Training epoch"><span>100</span></label>
+    </div>
+  </figure>
+  <a class="scroll mono" href="#research">scroll <span aria-hidden="true">↓</span></a>
 </section>
 
-<main>
-<section id="research" class="step"><h2><i class="mono">01</i> Selected Research &amp; Publications</h2>
-<div class="grid">
-<article class="card"><h3>B-DENSE: Branching For Dense Ensemble Network Supervision Efficiency</h3><p class="mono meta">ICLR 2026 · DeLTa Workshop</p><p>Branching distillation framework using multi-branch trajectory alignment. Engineered the student U-Net to output K-fold expanded channels, mapping auxiliary branches to intermediate teacher states for dense supervision at almost no added training cost. <b>6.6%</b> FID improvement over SFD in the ultra-low-step regime and up to <b>47.5%</b> faster early convergence than PD.</p><p style="font-size:13px">C. Puniani, T. Kumar, A. Bendre, <b>G. Kumar</b>, S. Singhi</p><p class="mono" style="font-size:13px"><a href="https://arxiv.org/pdf/2602.15971" target="_blank" rel="noopener">Preprint</a> · <a href="https://github.com/dsgiitr/SADD" target="_blank" rel="noopener">GitHub</a></p></article>
-<article class="card"><h3>Timestep-Adaptive Distillation (TSA Loss)</h3><p class="mono meta">Score Identity Distillation · Jun – Aug 2026</p><p>Tracked teacher-to-student error propagation across the noise schedule and found SiD's fixed adversarial loss overlooks non-uniform teacher errors. Formulated a Timestep-Stratified Adversarial (TSA) loss that uses an error-scaled softmax to focus adversarial corrections where teacher reliability is lowest.</p><p class="mono" style="font-size:13px"><a href="https://github.com/sekiroQ-Q/SiD" target="_blank" rel="noopener">GitHub</a></p></article>
-<article class="card"><h3>AdaGAM: Adaptive Geometric Affine Module</h3><p class="mono meta">3D point clouds · interactive demo</p><p>3D point cloud robustness architecture with an interactive web demo.</p></article>
-</div></section>
+<main id="main">
+<section id="research" class="sec step">
+  <header class="sec-h">
+    <p class="eyebrow mono"><span class="n">01</span> Research</p>
+    <h2>Selected research &amp; <em>publications</em></h2>
+    <p class="sub">Distilling diffusion models into fast, few-step students.</p>
+  </header>
+  <div class="rows">
+    <article class="row">
+      <p class="row-m mono"><span class="ml">ICLR 2026</span> <span class="ml">DeLTa Workshop</span></p>
+      <div class="row-c">
+        <h3>B-DENSE: Branching For Dense Ensemble Network Supervision Efficiency</h3>
+        <p>Branching distillation framework using multi-branch trajectory alignment. Engineered the student U-Net to output K-fold expanded channels, mapping auxiliary branches to intermediate teacher states for dense supervision at almost no added training cost. <b>6.6%</b> FID improvement over SFD in the ultra-low-step regime and up to <b>47.5%</b> faster early convergence than PD.</p>
+        <p class="authors">C. Puniani, T. Kumar, A. Bendre, <b>G. Kumar</b>, S. Singhi</p>
+        <p class="row-l mono"><a href="https://arxiv.org/pdf/2602.15971" target="_blank" rel="noopener">Preprint ↗</a><a href="https://github.com/dsgiitr/SADD" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">Jun – Aug 2026</span> <span class="ml">Score Identity Distillation</span></p>
+      <div class="row-c">
+        <h3>Timestep-Adaptive Distillation (TSA Loss)</h3>
+        <p>Tracked teacher-to-student error propagation across the noise schedule and found SiD's fixed adversarial loss overlooks non-uniform teacher errors. Formulated a Timestep-Stratified Adversarial (TSA) loss that uses an error-scaled softmax to focus adversarial corrections where teacher reliability is lowest.</p>
+        <p class="row-l mono"><a href="https://github.com/sekiroQ-Q/SiD" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">3D point clouds</span> <span class="ml">Interactive demo</span></p>
+      <div class="row-c">
+        <h3>AdaGAM: Adaptive Geometric Affine Module</h3>
+        <p>3D point cloud robustness architecture with an interactive web demo.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-<section id="projects" class="step"><h2><i class="mono">02</i> Featured Engineering Projects</h2>
-<div class="grid">
-<article class="card"><h3>FusionRL-X</h3><p class="mono meta">Deep RL · Transformers · Aug – Sep 2025</p><p>Risk-adjusted Deep RL portfolio framework fusing three specialised PPO agents (Log Return, Differential Sharpe Ratio, Maximum Drawdown) via a Transformer + bilinear asset scoring head. <b>55.45%</b> cumulative return, <b>0.615</b> Sharpe on 29 DJIA stocks (2021–2024), outperforming the Dow Jones Index, MVO and the individual agents.</p><p class="mono" style="font-size:13px"><a href="https://drive.google.com/file/d/1JQRUTP2K2S1DV2AioUye-vLslCGfJVfN/view?usp=sharing" target="_blank" rel="noopener">Report</a> · <a href="https://github.com/SilentAbstractDebugger/FusionRL-X" target="_blank" rel="noopener">GitHub</a></p></article>
-<article class="card"><h3>ControlPlane.ai</h3><p class="mono meta">AI observability &amp; guardrails</p><p>Real-time observability and guardrail gateway combining Opir, SafeGPT, BiasFilter, GPT Semantic Cache and RouteLLM.</p></article>
-<article class="card"><h3>3D CT Reconstruction Engine</h3><p class="mono meta">CUDA · C++ · OpenMP</p><p>SART algorithm in CUDA-accelerated Python (ASTRA Toolbox) and multi-threaded C++ with OpenMP.</p></article>
-<article class="card"><h3>Satellite LULC &amp; NDVI Pipeline</h3><p class="mono meta">CNNs · Landsat 8/9 · Apr – May 2026</p><p>End-to-end 7-class land-use classification pipeline built in a 5-member team, with an NDVI module over Landsat 8/9 multispectral rasters for a 50 km area of interest and 30 m imagery aligned to ESRI 10 m labels. <b>92.13%</b> pixel accuracy, <b>0.823</b> Macro-F1, <b>0.743</b> mIoU, AUC &gt; <b>0.93</b>.</p><p class="mono" style="font-size:13px"><a href="https://github.com/sekiroQ-Q/earth_imaging" target="_blank" rel="noopener">GitHub</a></p></article>
-<article class="card"><h3>Image Interpolation</h3><p class="mono meta">Latent diffusion · ControlNet · Aug 2025</p><p>Latent diffusion pipeline for high-fidelity transitions between images of different style and content, using textual inversion and ControlNet OpenPose guidance for structural consistency, with CLIP-similarity ranking to pick the best candidates.</p></article>
-</div></section>
+<section id="projects" class="sec step">
+  <header class="sec-h">
+    <p class="eyebrow mono"><span class="n">02</span> Projects</p>
+    <h2>Featured engineering <em>projects</em></h2>
+    <p class="sub">From reinforcement learning to GPUs and satellites.</p>
+  </header>
+  <div class="rows">
+    <article class="row">
+      <p class="row-m mono"><span class="ml">Aug – Sep 2025</span> <span class="ml">Deep RL · Transformers</span></p>
+      <div class="row-c">
+        <h3>FusionRL-X</h3>
+        <p>Risk-adjusted Deep RL portfolio framework fusing three specialised PPO agents (Log Return, Differential Sharpe Ratio, Maximum Drawdown) via a Transformer + bilinear asset scoring head. <b>55.45%</b> cumulative return, <b>0.615</b> Sharpe on 29 DJIA stocks (2021–2024), outperforming the Dow Jones Index, MVO and the individual agents.</p>
+        <p class="row-l mono"><a href="https://drive.google.com/file/d/1JQRUTP2K2S1DV2AioUye-vLslCGfJVfN/view?usp=sharing" target="_blank" rel="noopener">Report ↗</a><a href="https://github.com/SilentAbstractDebugger/FusionRL-X" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">Apr – May 2026</span> <span class="ml">CNNs · Landsat 8/9</span></p>
+      <div class="row-c">
+        <h3>Satellite LULC &amp; NDVI Pipeline</h3>
+        <p>End-to-end 7-class land-use classification pipeline built in a 5-member team, with an NDVI module over Landsat 8/9 multispectral rasters for a 50 km area of interest and 30 m imagery aligned to ESRI 10 m labels. <b>92.13%</b> pixel accuracy, <b>0.823</b> Macro-F1, <b>0.743</b> mIoU, AUC &gt; <b>0.93</b>.</p>
+        <p class="row-l mono"><a href="https://github.com/sekiroQ-Q/earth_imaging" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">Aug 2025</span> <span class="ml">Latent diffusion · ControlNet</span></p>
+      <div class="row-c">
+        <h3>Image Interpolation</h3>
+        <p>Latent diffusion pipeline for high-fidelity transitions between images of different style and content, using textual inversion and ControlNet OpenPose guidance for structural consistency, with CLIP-similarity ranking to pick the best candidates.</p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">AI observability</span> <span class="ml">&amp; guardrails</span></p>
+      <div class="row-c">
+        <h3>ControlPlane.ai</h3>
+        <p>Real-time observability and guardrail gateway combining Opir, SafeGPT, BiasFilter, GPT Semantic Cache and RouteLLM.</p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">CUDA · C++</span> <span class="ml">OpenMP</span></p>
+      <div class="row-c">
+        <h3>3D CT Reconstruction Engine</h3>
+        <p>SART algorithm in CUDA-accelerated Python (ASTRA Toolbox) and multi-threaded C++ with OpenMP.</p>
+      </div>
+    </article>
+  </div>
+</section>
 
-<section id="experience" class="step"><h2><i class="mono">03</i> Experience &amp; Leadership</h2>
-<div class="grid two">
-<article class="card"><h3>Incoming Data Scientist Intern — SLB</h3><p class="mono meta">Summer 2027</p></article>
-<article class="card"><h3>Core Member — Data Science Group (DSG), IIT Roorkee</h3><p class="mono meta">Feb 2025 – Present</p><p>Campus Data Science &amp; ML group running workshops, talks, projects and publications. Mentored students for Build Your Own Project (BYOP) 2026, designed problem statements for and co-organised <i>Beginners Hypothesis 2026</i> (campus-wide Kaggle competition), and ran a Computer Vision workshop on latent space manipulation and Neural Style Transfer. Also organised the <i>Cosmic Classifier</i> hackathon and maintain <a href="https://github.com/dsgiitr/dsg-website" target="_blank" rel="noopener">dsgiitr/dsg-website</a>.</p><p class="mono" style="font-size:13px"><a href="https://dsgiitr.in/" target="_blank" rel="noopener">Website</a></p></article>
-</div></section>
+<section id="experience" class="sec step">
+  <header class="sec-h">
+    <p class="eyebrow mono"><span class="n">03</span> Experience</p>
+    <h2>Experience &amp; <em>leadership</em></h2>
+  </header>
+  <div class="rows">
+    <article class="row">
+      <p class="row-m mono">Summer 2027</p>
+      <div class="row-c">
+        <h3>Incoming Data Scientist Intern <span class="at">SLB</span></h3>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono">Feb 2025 – Present</p>
+      <div class="row-c">
+        <h3>Core Member <span class="at">Data Science Group (DSG), IIT Roorkee</span></h3>
+        <p>Campus Data Science &amp; ML group running workshops, talks, projects and publications. Mentored students for Build Your Own Project (BYOP) 2026, designed problem statements for and co-organised <i>Beginners Hypothesis 2026</i> (campus-wide Kaggle competition), and ran a Computer Vision workshop on latent space manipulation and Neural Style Transfer. Also organised the <i>Cosmic Classifier</i> hackathon and maintain <a href="https://github.com/dsgiitr/dsg-website" target="_blank" rel="noopener">dsgiitr/dsg-website</a>.</p>
+        <p class="row-l mono"><a href="https://dsgiitr.in/" target="_blank" rel="noopener">Website ↗</a></p>
+      </div>
+    </article>
+  </div>
+</section>
 
-<section id="honors" class="step"><h2><i class="mono">04</i> Honors &amp; Competitive Programming</h2>
-<ul class="card list">
-<li>Top 10 Finalist — Expedia Group Campus Hackathon 2026</li>
-<li>Top 250 Finalist — Microsoft AI Unlocked Hackathon (Trustworthy AI track)</li>
-<li>Global Rank 449 — Educational Codeforces Round 191 (Div. 2)</li>
-<li>Global Rank 3075 — Codeforces Round 1102 (Div. 2)</li>
-<li>JEE Advanced AIR 2264</li>
-<li>JEE Main 224/300 (99.67 percentile)</li>
-</ul></section>
+<section id="honors" class="sec step">
+  <header class="sec-h">
+    <p class="eyebrow mono"><span class="n">04</span> Honors</p>
+    <h2>Honors &amp; competitive <em>programming</em></h2>
+  </header>
+  <ul class="honors">
+    <li><b>Top 10 Finalist</b> Expedia Group Campus Hackathon 2026</li>
+    <li><b>Top 250 Finalist</b> Microsoft AI Unlocked Hackathon (Trustworthy AI track)</li>
+    <li><b>Global Rank 449</b> Educational Codeforces Round 191 (Div. 2)</li>
+    <li><b>Global Rank 3075</b> Codeforces Round 1102 (Div. 2)</li>
+    <li><b>AIR 2264</b> JEE Advanced</li>
+    <li><b>224/300</b> JEE Main (99.67 percentile)</li>
+  </ul>
+</section>
 
-<section id="skills" class="step"><h2><i class="mono">05</i> Skills Matrix</h2>
-<div class="chips mono"><span>PyTorch (Multi-GPU / Distributed)</span><span>Diffusion &amp; Flow Matching</span><span>Deep RL</span><span>Python</span><span>C++</span><span>SQL</span><span>CUDA</span><span>Computer Vision &amp; Generative CV</span><span>Distillation</span><span>Hugging Face</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span><span>MySQL</span><span>LaTeX/TikZ</span><span>Git</span></div>
-<p class="mono" style="color:var(--mut);font-size:13px;margin-top:18px">Coursework: Applied ML · Deep Learning · DSA · Discrete Structures · Probability &amp; Statistics · Linear Algebra · Calculus · Data Science</p></section>
+<section id="skills" class="sec step">
+  <header class="sec-h">
+    <p class="eyebrow mono"><span class="n">05</span> Skills</p>
+    <h2>Skills <em>matrix</em></h2>
+  </header>
+  <div class="sec-b">
+    <div class="chips mono"><span>PyTorch (Multi-GPU / Distributed)</span><span>Diffusion &amp; Flow Matching</span><span>Deep RL</span><span>Python</span><span>C++</span><span>SQL</span><span>CUDA</span><span>Computer Vision &amp; Generative CV</span><span>Distillation</span><span>Hugging Face</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span><span>MySQL</span><span>LaTeX/TikZ</span><span>Git</span></div>
+    <p class="course"><span class="mono">Coursework</span> Applied ML · Deep Learning · DSA · Discrete Structures · Probability &amp; Statistics · Linear Algebra · Calculus · Data Science</p>
+  </div>
+</section>
 
-<section id="contact" class="step"><h2><i class="mono">06</i> Contact</h2>
-<div class="links">
-  <a href="mailto:gaurav2204kumar@gmail.com">gaurav2204kumar@gmail.com</a>
-  <a href="https://linkedin.com/in/gaurav-kumar-813346330/" target="_blank" rel="noopener">LinkedIn</a>
-  <a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub</a>
-</div></section>
+<section id="contact" class="contact step">
+  <p class="eyebrow mono"><span class="n">06</span> Contact</p>
+  <h2>Let’s talk about <em>generative models.</em></h2>
+  <p class="sub">The quickest way to reach me is email.</p>
+  <a class="cta" href="mailto:gaurav2204kumar@gmail.com">gaurav2204kumar@gmail.com <span aria-hidden="true">→</span></a>
+  <ul class="links" aria-label="Elsewhere">
+    <li><a href="https://linkedin.com/in/gaurav-kumar-813346330/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+    <li><a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub ↗</a></li>
+    <li><a href="https://codeforces.com/profile/_gaurav.K.J__" target="_blank" rel="noopener">Codeforces ↗</a></li>
+  </ul>
+</section>
 </main>
-<footer class="mono">converged · © 2026 Gaurav Kumar · <a href="https://github.com/sekiroQ-Q">github.com/sekiroQ-Q</a></footer>
+
+<footer class="foot mono"><span>© 2026 Gaurav Kumar</span><span>converged · epoch 100</span><a href="#top">back to top ↑</a></footer>
 <script src="main.js"></script>
 </body>
 </html>

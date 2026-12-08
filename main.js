@@ -162,7 +162,7 @@
   // the viewport t falls to 0 and the clean text is recovered, one character at a time,
   // each character with its own random denoising threshold. Nothing is touched without
   // JS or with prefers-reduced-motion, so the text is always readable there.
-  const SEL = 'h2,h3,p,li,.chips span,.links a';
+  const SEL = 'h2,h3,p,li,.chips>span,.links a';
   const GLY = 'abcdefghijklmnopqrstuvwxyz0123456789#%&*+=<>/\\░▒▓';
   const blocks = [];
   let dnOn = false, dnQueued = false;
@@ -175,7 +175,8 @@
         // screen readers get the clean text; the animated copy is hidden from them
         const sr = document.createElement('span'), vis = document.createElement('span');
         sr.className = 'sr'; sr.textContent = n.nodeValue; vis.setAttribute('aria-hidden', 'true');
-        for (const part of n.nodeValue.split(/(\s+)/)) {
+        // split after hyphens and slashes too, so the browser keeps those line-break points
+        for (const part of n.nodeValue.split(/(\s+)|(?<=[-\u2013\u2014\/])(?=\S)/)) {
           if (!part) continue;
           if (/^\s+$/.test(part)) { vis.append(part); continue; }
           const w = document.createElement('span'), ch = Array.from(part);

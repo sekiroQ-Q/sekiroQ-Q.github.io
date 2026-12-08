@@ -204,7 +204,7 @@
     }
     // cache each block's line boxes in page coordinates (no layout reads while scrolling)
     function measure() {
-      const rg = document.createRange(), sy = scrollY;
+      const rg = document.createRange(), sy = scrollY, old = new Map(blocks.map(B => [B.el, B]));
       // measure sticky section headers at their natural (unstuck) position
       const sticky = [...document.querySelectorAll('.sec-h')];
       sticky.forEach(h => h.style.position = 'static');
@@ -223,19 +223,34 @@
         const g = v => Math.round(v / PX) * PX;
         const L = lines.map(l => ({ x: g(l.l - 2), y: g(l.t + sy), w: g(l.r - l.l + 4), h: g(l.b - l.t) }));
         const box = el.getBoundingClientRect();
-        return { L, mid: (box.top + box.bottom) / 2 + sy };
+        const prev = old.get(el), mid = (box.top + box.bottom) / 2 + sy;
+        // keep each block's progress across re-measures; a block already past the
+        // trigger when the page loads starts clean so nothing flickers on reload
+        const t = prev ? prev.t : (box.top < H2 * TRIG ? 0 : 1);
+        return { el, L, mid, top: box.top + sy, t, target: t, dur: DUR * (.85 + Math.random() * .3) };
       });
       sticky.forEach(h => h.style.position = '');
     }
-    const timestep = mid => Math.max(0, Math.min(1, (mid - scrollY - H2 * .55) / (H2 * .4)));
+    // Scroll only starts the process; time runs it. Once a block's top passes the
+    // trigger line it denoises from t = 1 to 0 over ~DUR ms, even if scrolling stops.
+    // Once it is back below the fold it is re-noised the same way, ready to replay.
+    const TRIG = .9, DUR = 1600;
+    let last = 0;
     function draw(time) {
       queued = false;
+      const dt = Math.min(64, time - (last || time)); last = time;
       ncx.clearRect(0, 0, W2, H2);
       if (!on || reduce) return;
       let live = false;
       const sy = scrollY, k = (time / 45) | 0; // resample ε ~22 times a second, like live static
       for (let b = 0; b < blocks.length; b++) {
-        const B = blocks[b], t = timestep(B.mid);
+        const B = blocks[b], top = B.top - sy;
+        if (top < H2 * TRIG) B.target = 0; else if (top > H2) B.target = 1;
+        if (B.t !== B.target) {
+          B.t = Math.max(0, Math.min(1, B.t + Math.sign(B.target - B.t) * dt / B.dur));
+          live = true;
+        }
+        const t = B.t;
         if (t <= 0) continue;
         const ab = Math.cos(t * Math.PI / 2) ** 2;          // ᾱ_t, cosine schedule
         const s = Math.sqrt(ab), n = Math.sqrt(1 - ab);      // signal and noise scales
@@ -254,7 +269,7 @@
         }
       }
       ncx.globalAlpha = 1;
-      if (live) queue();
+      if (live) queue(); else last = 0;
     }
     function queue() { if (on && !queued) { queued = true; requestAnimationFrame(draw); } }
     function start() {

@@ -8,9 +8,10 @@
   const RM = matchMedia('(prefers-reduced-motion: reduce)'), hover = matchMedia('(hover: hover)');
   let reduce = RM.matches;
   const mobile = innerWidth < 700, N = mobile ? 520 : 1100, KNN = 8, EPOCHS = 100;
+  const HUE = 217; // matches --ac in styles.css
   const CL = [
-    { name: 'diffusion', hue: 188 }, { name: 'distillation', hue: 258 }, { name: 'deep RL', hue: 42 },
-    { name: 'point clouds', hue: 160 }, { name: 'language models', hue: 318 }, { name: 'CUDA / systems', hue: 212 }
+    { name: 'diffusion' }, { name: 'distillation' }, { name: 'deep RL' },
+    { name: 'point clouds' }, { name: 'language models' }, { name: 'CUDA / systems' }
   ];
   let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const gauss = () => Math.sqrt(-2 * Math.log(rnd() + 1e-9)) * Math.cos(2 * Math.PI * rnd());
@@ -81,9 +82,10 @@
     cx.clearRect(0, 0, W, H);
     cx.globalCompositeOperation = 'lighter';
     for (let i = 0; i < N; i++) {
-      const s = SS[i], h = CL[P[i].k].hue, al = (.55 + .15 * p) * Math.min(1, Math.max(.25, (s - .7) * 2.2));
-      // before training every point is the same grey-violet; colour emerges with structure
-      cx.fillStyle = `hsla(${h * p + 250 * q},${45 + 45 * p}%,${74 - 4 * p}%,${al})`;
+      const s = SS[i], al = (.55 + .15 * p) * Math.min(1, Math.max(.25, (s - .7) * 2.2));
+      // one accent hue: points start neutral grey and take on the accent as clusters form,
+      // each cluster at a slightly different lightness
+      cx.fillStyle = `hsla(${HUE},${70 * p}%,${76 - (P[i].k % 3) * 7 * p}%,${al})`;
       const z = (1.8 + .7 * p) * s; cx.fillRect(SX[i] - z / 2, SY[i] - z / 2, z, z);
     }
 
@@ -93,7 +95,7 @@
       cx.font = `${mobile ? 10 : 11}px "JetBrains Mono", monospace`; cx.textAlign = 'center';
       for (const c of CL) {
         project(c.c[0], c.c[1], c.c[2], o);
-        cx.fillStyle = `hsla(${c.hue},90%,72%,${(p - .35) / .65 * .8 * Math.min(1, Math.max(.45, (o[2] - .7) * 2.2))})`;
+        cx.fillStyle = `hsla(${HUE},12%,70%,${(p - .35) / .65 * .8 * Math.min(1, Math.max(.45, (o[2] - .7) * 2.2))})`;
         cx.fillText(c.name, o[0], o[1] - (mobile ? 28 : 42) * o[2]);
       }
     }
@@ -117,13 +119,13 @@
       const reach = (mobile ? 90 : 150) ** 2;
       for (let n = best.length - 1; n >= 0; n--) if (bd[n] > reach) { best.splice(n, 1); bd.splice(n, 1); }
       for (const i of best) {
-        const h = CL[P[i].k].hue; votes[P[i].k]++;
+        votes[P[i].k]++;
         qv[0] += V[i * 3]; qv[1] += V[i * 3 + 1]; qv[2] += V[i * 3 + 2];
-        cx.strokeStyle = `hsla(${h * p + 250 * q},90%,70%,.45)`;
+        cx.strokeStyle = `hsla(${HUE},${80 * p}%,75%,.45)`;
         cx.beginPath(); cx.moveTo(mx, my); cx.lineTo(SX[i], SY[i]); cx.stroke();
-        cx.fillStyle = `hsla(${h * p + 250 * q},95%,75%,.95)`; cx.fillRect(SX[i] - 1.5, SY[i] - 1.5, 3, 3);
+        cx.fillStyle = `hsla(${HUE},${85 * p}%,80%,.95)`; cx.fillRect(SX[i] - 1.5, SY[i] - 1.5, 3, 3);
       }
-      cx.strokeStyle = 'rgba(251,191,36,.7)';
+      cx.strokeStyle = 'rgba(232,232,236,.8)';
       cx.beginPath(); cx.arc(mx, my, 4, 0, 6.283); cx.stroke();
       if (!best.length) readout = 'empty region'; else {
         const top = votes.indexOf(Math.max(...votes)), c = CL[top].c;
@@ -153,11 +155,73 @@
   document.documentElement.addEventListener('pointerleave', () => { hasPtr = false; kick(); });
   slider.addEventListener('input', () => { playing = false; $('play').textContent = '▶ train'; setEpoch(+slider.value); kick(); });
   $('play').onclick = () => { if (epoch >= EPOCHS) setEpoch(0); playing = true; $('play').textContent = '… training'; kick(); };
-  RM.addEventListener?.('change', e => { reduce = e.matches; kick(); });
+  RM.addEventListener?.('change', e => { reduce = e.matches; kick(); if (reduce) { for (const b of blocks) b.t = -1; queueDenoise(); } else startDenoise(); });
 
-  // Section reveal: blur(10px) → clear
-  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add('clear')), { threshold: .12 });
-  document.querySelectorAll('.step').forEach(el => io.observe(el));
+  // Denoising text: each text block's noise level t is tied to where it sits in the
+  // viewport. Near the bottom edge t = 1 (pure noise); as it scrolls up past ~60% of
+  // the viewport t falls to 0 and the clean text is recovered, one character at a time,
+  // each character with its own random denoising threshold. Nothing is touched without
+  // JS or with prefers-reduced-motion, so the text is always readable there.
+  const SEL = 'h2,h3,p,li,.chips>span,.links a';
+  const GLY = 'abcdefghijklmnopqrstuvwxyz0123456789#%&*+=<>/\\░▒▓';
+  const blocks = [];
+  let dnOn = false, dnQueued = false;
+  function prepareText() {
+    document.querySelectorAll('main .step').forEach(sec => sec.querySelectorAll(SEL).forEach(el => {
+      if (el.parentElement.closest(SEL)) return;
+      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], words = [];
+      while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) nodes.push(tw.currentNode);
+      for (const n of nodes) {
+        // screen readers get the clean text; the animated copy is hidden from them
+        const sr = document.createElement('span'), vis = document.createElement('span');
+        sr.className = 'sr'; sr.textContent = n.nodeValue; vis.setAttribute('aria-hidden', 'true');
+        // split after hyphens and slashes too, so the browser keeps those line-break points
+        for (const part of n.nodeValue.split(/(\s+)|(?<=[-\u2013\u2014\/])(?=\S)/)) {
+          if (!part) continue;
+          if (/^\s+$/.test(part)) { vis.append(part); continue; }
+          const w = document.createElement('span'), ch = Array.from(part);
+          w.className = 'w'; w.textContent = part; vis.append(w);
+          words.push({ el: w, ch, r: ch.map(() => Math.random()), cur: part });
+        }
+        n.replaceWith(sr, vis);
+      }
+      el.classList.add('dn');
+      blocks.push({ el, words, t: -1 });
+    }));
+    // fix each word's width (in em, so it scales with font size) so swapping glyphs never reflows
+    const ws = blocks.flatMap(b => b.words), px = ws.map(w => [w.el.getBoundingClientRect().width, parseFloat(getComputedStyle(w.el).fontSize)]);
+    ws.forEach((w, i) => { w.el.style.width = (px[i][0] / px[i][1]).toFixed(4) + 'em'; });
+  }
+  function denoise(time) {
+    dnQueued = false;
+    const H = innerHeight, tick = Math.floor(time / 70);
+    let busy = false;
+    for (const b of blocks) {
+      const r = b.el.getBoundingClientRect();
+      const t = reduce ? 0 : Math.max(0, Math.min(1, ((r.top + r.bottom) / 2 - H * .6) / (H * .32)));
+      if (t > 0 && t < 1) busy = true;
+      if (t === b.t && (t === 0 || t === 1 || b.tick === tick)) continue;
+      if (!reduce && (r.bottom < -H || r.top > 2 * H)) continue; // far off screen: update when it nears
+      b.t = t; b.tick = tick;
+      b.el.classList.toggle('noisy', t > 0);
+      b.el.style.opacity = (1 - .65 * t).toFixed(3);
+      for (const w of b.words) {
+        let s = '';
+        for (let i = 0; i < w.ch.length; i++) s += w.r[i] < t ? GLY[(Math.random() * GLY.length) | 0] : w.ch[i];
+        if (s !== w.cur) { w.el.textContent = s; w.cur = s; }
+      }
+    }
+    if (busy && !reduce) queueDenoise();
+  }
+  function queueDenoise() { if (dnOn && !dnQueued) { dnQueued = true; requestAnimationFrame(denoise); } }
+  function startDenoise() {
+    if (dnOn || reduce) return;
+    prepareText(); dnOn = true; queueDenoise();
+    addEventListener('scroll', queueDenoise, { passive: true });
+    addEventListener('resize', queueDenoise);
+  }
+  // measure word widths with the real web fonts, not the fallback
+  if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(startDenoise);
   addEventListener('resize', size);
   setEpoch(epoch); size();
   if (playing) $('play').textContent = '… training';

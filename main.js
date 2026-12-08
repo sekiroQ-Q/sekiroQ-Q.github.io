@@ -7,6 +7,10 @@
   const cv = $('field'), cx = cv.getContext('2d'), slider = $('ep');
   const RM = matchMedia('(prefers-reduced-motion: reduce)'), hover = matchMedia('(hover: hover)');
   let reduce = RM.matches;
+  // Colour theme: CSS decides (system preference or the saved toggle); JS reads it back.
+  const root = document.documentElement, DARK = matchMedia('(prefers-color-scheme: dark)');
+  const readTheme = () => getComputedStyle(root).getPropertyValue('--mode').trim() === 'light';
+  let light = readTheme();
   const mobile = innerWidth < 700, N = mobile ? 520 : 1100, KNN = 8, EPOCHS = 100;
   const HUE = 217; // matches --ac in styles.css
   const CL = [
@@ -80,12 +84,14 @@
     }
 
     cx.clearRect(0, 0, W, H);
-    cx.globalCompositeOperation = 'lighter';
+    cx.globalCompositeOperation = light ? 'source-over' : 'lighter';
     for (let i = 0; i < N; i++) {
       const s = SS[i], al = (.55 + .15 * p) * Math.min(1, Math.max(.25, (s - .7) * 2.2));
       // one accent hue: points start neutral grey and take on the accent as clusters form,
       // each cluster at a slightly different lightness
-      cx.fillStyle = `hsla(${HUE},${70 * p}%,${76 - (P[i].k % 3) * 7 * p}%,${al})`;
+      cx.fillStyle = light
+        ? `hsla(${HUE},${75 * p}%,${52 - (P[i].k % 3) * 8 * p}%,${Math.min(1, al * 1.1)})`
+        : `hsla(${HUE},${70 * p}%,${76 - (P[i].k % 3) * 7 * p}%,${al})`;
       const z = (1.8 + .7 * p) * s; cx.fillRect(SX[i] - z / 2, SY[i] - z / 2, z, z);
     }
 
@@ -95,13 +101,13 @@
       cx.font = `${mobile ? 10 : 11}px "JetBrains Mono", monospace`; cx.textAlign = 'center';
       for (const c of CL) {
         project(c.c[0], c.c[1], c.c[2], o);
-        cx.fillStyle = `hsla(${HUE},12%,70%,${(p - .35) / .65 * .8 * Math.min(1, Math.max(.45, (o[2] - .7) * 2.2))})`;
+        cx.fillStyle = `hsla(${HUE},12%,${light ? 38 : 70}%,${(p - .35) / .65 * .8 * Math.min(1, Math.max(.45, (o[2] - .7) * 2.2))})`;
         cx.fillText(c.name, o[0], o[1] - (mobile ? 28 : 42) * o[2]);
       }
     }
 
     // k-nearest neighbours of the cursor query
-    cx.globalCompositeOperation = 'lighter';
+    cx.globalCompositeOperation = light ? 'source-over' : 'lighter';
     let readout = 'hover the space';
     if (hasPtr) {
       const best = [], bd = [];
@@ -121,11 +127,11 @@
       for (const i of best) {
         votes[P[i].k]++;
         qv[0] += V[i * 3]; qv[1] += V[i * 3 + 1]; qv[2] += V[i * 3 + 2];
-        cx.strokeStyle = `hsla(${HUE},${80 * p}%,75%,.45)`;
+        cx.strokeStyle = `hsla(${HUE},${80 * p}%,${light ? 45 : 75}%,.45)`;
         cx.beginPath(); cx.moveTo(mx, my); cx.lineTo(SX[i], SY[i]); cx.stroke();
-        cx.fillStyle = `hsla(${HUE},${85 * p}%,80%,.95)`; cx.fillRect(SX[i] - 1.5, SY[i] - 1.5, 3, 3);
+        cx.fillStyle = `hsla(${HUE},${85 * p}%,${light ? 42 : 80}%,.95)`; cx.fillRect(SX[i] - 1.5, SY[i] - 1.5, 3, 3);
       }
-      cx.strokeStyle = 'rgba(232,232,236,.8)';
+      cx.strokeStyle = light ? 'rgba(21,22,26,.75)' : 'rgba(232,232,236,.8)';
       cx.beginPath(); cx.arc(mx, my, 4, 0, 6.283); cx.stroke();
       if (!best.length) readout = 'empty region'; else {
         const top = votes.indexOf(Math.max(...votes)), c = CL[top].c;
@@ -172,12 +178,13 @@
     const PX = 2, TILE = 160; // noise "pixel" size in CSS px; tile size in noise pixels
     const nc = document.createElement('canvas'), ncx = nc.getContext('2d');
     nc.id = 'noise'; nc.setAttribute('aria-hidden', 'true'); document.body.append(nc);
-    // a few pre-sampled ε tiles, each channel ~ N(0,1), mapped around a dark mean to sit on the page
-    const tiles = [0, 1, 2].map(() => {
+    // a few pre-sampled ε tiles, each channel ~ N(0,1), mapped around a mean that sits on
+    // the page: darker static on the dark theme, lighter static on the light one
+    const makeTiles = (mean, sd) => [0, 1, 2].map(() => {
       const t = document.createElement('canvas'); t.width = t.height = TILE;
       const tc = t.getContext('2d'), img = tc.createImageData(TILE, TILE), d = img.data;
       for (let i = 0; i < d.length; i += 4) {
-        for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, 96 + 72 * gaussR()));
+        for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, mean + sd * gaussR()));
         d[i + 3] = 255;
       }
       tc.putImageData(img, 0, 0);
@@ -185,6 +192,8 @@
       const bc = big.getContext('2d'); bc.imageSmoothingEnabled = false; bc.drawImage(t, 0, 0, TILE * PX, TILE * PX);
       return big;
     });
+    let tiles = [];
+    const retheme = () => { tiles = light ? makeTiles(178, 64) : makeTiles(96, 72); if (on) { pats = tiles.map(t => ncx.createPattern(t, 'repeat')); queue(); } };
     function gaussR() { return Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(6.283185 * Math.random()); }
     let pats = [], blocks = [], on = false, queued = false, W2 = 0, H2 = 0;
 
@@ -250,18 +259,38 @@
     function queue() { if (on && !queued) { queued = true; requestAnimationFrame(draw); } }
     function start() {
       if (on) return;
-      on = true; size(); measure(); queue();
+      on = true; retheme(); size(); measure(); queue();
       addEventListener('scroll', queue, { passive: true });
       addEventListener('resize', () => { size(); measure(); queue(); });
-      new ResizeObserver(() => { measure(); queue(); }).observe(document.querySelector('main'));
+      // body height changes whenever anything above a block moves it (e.g. the hero readout wrapping)
+      new ResizeObserver(() => { measure(); queue(); }).observe(document.body);
     }
     return {
-      start,
+      start, retheme,
       refresh() { if (reduce) { ncx.clearRect(0, 0, W2, H2); } else { start(); queue(); } }
     };
   })();
   // measure line boxes with the real web fonts, not the fallback
   if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(dn.start);
+  // Theme toggle: flips between light and dark and remembers the choice.
+  const tbtn = $('theme'), metas = document.querySelectorAll('meta[name=theme-color]');
+  const applyTheme = () => {
+    light = readTheme();
+    tbtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
+    tbtn.title = tbtn.getAttribute('aria-label');
+    metas.forEach(m => { m.content = light ? '#f5f4ef' : '#0b0c10'; });
+    dn.retheme(); kick();
+  };
+  tbtn.hidden = false;
+  tbtn.addEventListener('click', () => {
+    const next = light ? 'dark' : 'light';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    applyTheme();
+  });
+  DARK.addEventListener?.('change', applyTheme);
+  applyTheme();
+
   // Nav: border once scrolled, highlight the current section, and on phones a
   // menu button that opens the links (without JS they simply wrap; see styles.css).
   const nav = $('nav'), menu = $('menu'), links = [...nav.querySelectorAll('nav a')];

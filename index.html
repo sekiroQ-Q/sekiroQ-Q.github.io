@@ -26,8 +26,13 @@
   <nav id="menu-links" aria-label="Sections">
     <a href="#research">Research</a><a href="#projects">Projects</a><a href="#experience">Experience</a><a href="#honors">Honors</a><a href="#contact">Contact</a>
   </nav>
-  <button class="theme" id="theme" type="button" aria-label="Switch colour theme" hidden>
-    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>
+  <button class="theme mono" id="theme" type="button" role="switch" aria-checked="true" aria-label="Dark mode" hidden>
+    <span class="track" aria-hidden="true">
+      <svg class="sun" viewBox="0 0 24 24" width="14" height="14"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></g></svg>
+      <svg class="moon" viewBox="0 0 24 24" width="14" height="14"><path d="M20 14.6A8.2 8.2 0 0 1 9.4 4a8.2 8.2 0 1 0 10.6 10.6z" fill="currentColor"/></svg>
+      <span class="knob"></span>
+    </span>
+    <span class="tl" id="theme-label">Dark</span>
   </button>
   <button class="menu mono" id="menu" type="button" aria-expanded="false" aria-controls="menu-links" hidden>menu</button>
 </header>
@@ -43,7 +48,6 @@
     <li><a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub <span class="ar" aria-hidden="true">↗</span></a></li>
     <li><a href="https://linkedin.com/in/gaurav-kumar-813346330/" target="_blank" rel="noopener">LinkedIn <span class="ar" aria-hidden="true">↗</span></a></li>
     <li><a href="mailto:gaurav2204kumar@gmail.com">Email <span class="ar" aria-hidden="true">↗</span></a></li>
-    <li><a href="https://codeforces.com/profile/_gaurav.K.J__" target="_blank" rel="noopener">Codeforces · _gaurav.K.J__ <span class="ar" aria-hidden="true">↗</span></a></li>
     <li><a href="https://dsgiitr.in/" target="_blank" rel="noopener">DSG IIT Roorkee · Core Member <span class="ar" aria-hidden="true">↗</span></a></li>
   </ul>
   <figure class="panel mono" id="panel">
@@ -84,13 +88,6 @@
         <p class="row-l mono"><a href="https://github.com/sekiroQ-Q/SiD" target="_blank" rel="noopener">GitHub ↗</a></p>
       </div>
     </article>
-    <article class="row">
-      <p class="row-m mono"><span class="ml">3D point clouds</span> <span class="ml">Interactive demo</span></p>
-      <div class="row-c">
-        <h3>AdaGAM: Adaptive Geometric Affine Module</h3>
-        <p>3D point cloud robustness architecture with an interactive web demo.</p>
-      </div>
-    </article>
   </div>
 </section>
 
@@ -125,10 +122,10 @@
       </div>
     </article>
     <article class="row">
-      <p class="row-m mono"><span class="ml">AI observability</span> <span class="ml">&amp; guardrails</span></p>
+      <p class="row-m mono"><span class="ml">3D point clouds</span> <span class="ml">Interactive demo</span></p>
       <div class="row-c">
-        <h3>ControlPlane.ai</h3>
-        <p>Real-time observability and guardrail gateway combining Opir, SafeGPT, BiasFilter, GPT Semantic Cache and RouteLLM.</p>
+        <h3>AdaGAM: Adaptive Geometric Affine Module</h3>
+        <p>3D point cloud robustness architecture with an interactive web demo.</p>
       </div>
     </article>
     <article class="row">
@@ -157,7 +154,12 @@
       <p class="row-m mono">Feb 2025 – Present</p>
       <div class="row-c">
         <h3>Core Member <span class="at">Data Science Group (DSG), IIT Roorkee</span></h3>
-        <p>Campus Data Science &amp; ML group running workshops, talks, projects and publications. Mentored students for Build Your Own Project (BYOP) 2026, designed problem statements for and co-organised <i>Beginners Hypothesis 2026</i> (campus-wide Kaggle competition), and ran a Computer Vision workshop on latent space manipulation and Neural Style Transfer. Also organised the <i>Cosmic Classifier</i> hackathon and maintain <a href="https://github.com/dsgiitr/dsg-website" target="_blank" rel="noopener">dsgiitr/dsg-website</a>.</p>
+        <p>Data Science and Machine Learning Group on campus that organizes workshops, talks, projects and authors publications.</p>
+        <ul class="bul">
+          <li>Mentored students for Build Your Own Project (BYOP) 2026, providing guidance on project design and implementation.</li>
+          <li>Designed problem statements and co-organised <i>Beginners Hypothesis 2026</i>, a campus-wide annual Kaggle competition.</li>
+          <li>Organized a Computer Vision workshop teaching core CV concepts, latent space manipulation and Neural Style Transfer (NST).</li>
+        </ul>
         <p class="row-l mono"><a href="https://dsgiitr.in/" target="_blank" rel="noopener">Website ↗</a></p>
       </div>
     </article>
@@ -167,15 +169,11 @@
 <section id="honors" class="sec step">
   <header class="sec-h">
     <p class="eyebrow mono"><span class="n">04</span> Honors</p>
-    <h2>Honors &amp; competitive <em>programming</em></h2>
+    <h2>Honors &amp; <em>awards</em></h2>
   </header>
   <ul class="honors">
     <li><b>Top 10 Finalist</b> Expedia Group Campus Hackathon 2026</li>
     <li><b>Top 250 Finalist</b> Microsoft AI Unlocked Hackathon (Trustworthy AI track)</li>
-    <li><b>Global Rank 449</b> Educational Codeforces Round 191 (Div. 2)</li>
-    <li><b>Global Rank 3075</b> Codeforces Round 1102 (Div. 2)</li>
-    <li><b>AIR 2264</b> JEE Advanced</li>
-    <li><b>224/300</b> JEE Main (99.67 percentile)</li>
   </ul>
 </section>
 
@@ -185,7 +183,7 @@
     <h2>Skills <em>matrix</em></h2>
   </header>
   <div class="sec-b">
-    <div class="chips mono"><span>PyTorch (Multi-GPU / Distributed)</span><span>Diffusion &amp; Flow Matching</span><span>Deep RL</span><span>Python</span><span>C++</span><span>SQL</span><span>CUDA</span><span>Computer Vision &amp; Generative CV</span><span>Distillation</span><span>Hugging Face</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span><span>MySQL</span><span>LaTeX/TikZ</span><span>Git</span></div>
+    <div class="chips mono"><span>PyTorch</span><span>TensorFlow</span><span>Diffusion &amp; Flow Matching</span><span>Deep RL</span><span>Python</span><span>C++</span><span>SQL</span><span>CUDA</span><span>Computer Vision &amp; Generative CV</span><span>Distillation</span><span>Hugging Face</span><span>Scikit-learn</span><span>NumPy</span><span>Pandas</span><span>Matplotlib</span><span>Seaborn</span><span>MySQL</span><span>LaTeX/TikZ</span><span>Git</span></div>
     <p class="course"><span class="mono">Coursework</span> Applied ML · Deep Learning · DSA · Discrete Structures · Probability &amp; Statistics · Linear Algebra · Calculus · Data Science</p>
   </div>
 </section>
@@ -198,7 +196,6 @@
   <ul class="links" aria-label="Elsewhere">
     <li><a href="https://linkedin.com/in/gaurav-kumar-813346330/" target="_blank" rel="noopener">LinkedIn ↗</a></li>
     <li><a href="https://github.com/sekiroQ-Q" target="_blank" rel="noopener">GitHub ↗</a></li>
-    <li><a href="https://codeforces.com/profile/_gaurav.K.J__" target="_blank" rel="noopener">Codeforces ↗</a></li>
   </ul>
 </section>
 </main>

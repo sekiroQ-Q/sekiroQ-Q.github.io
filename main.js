@@ -276,8 +276,9 @@
   const tbtn = $('theme'), metas = document.querySelectorAll('meta[name=theme-color]');
   const applyTheme = () => {
     light = readTheme();
-    tbtn.setAttribute('aria-label', light ? 'Switch to dark mode' : 'Switch to light mode');
-    tbtn.title = tbtn.getAttribute('aria-label');
+    tbtn.setAttribute('aria-checked', String(!light));
+    $('theme-label').textContent = light ? 'Light' : 'Dark';
+    tbtn.title = light ? 'Switch to dark mode' : 'Switch to light mode';
     metas.forEach(m => { m.content = light ? '#f5f4ef' : '#0b0c10'; });
     dn.retheme(); kick();
   };

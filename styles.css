@@ -38,12 +38,15 @@ a:hover{color:var(--ac);text-decoration-color:currentColor}
 .nav nav{display:flex;gap:clamp(14px,2.4vw,32px);margin-left:auto}
 .nav nav a{font:500 13px/1 var(--sans);letter-spacing:.02em;color:var(--mut);text-decoration:none;padding:8px 0}
 .nav nav a:hover,.nav nav a.on{color:var(--fg)}
-.theme{display:inline-grid;place-items:center;width:36px;height:36px;margin-left:clamp(6px,1.2vw,16px);padding:0;background:none;border:1px solid var(--line2);border-radius:50%;color:var(--fg);cursor:pointer;transition:border-color .2s,color .2s}
+.theme{display:inline-flex;align-items:center;gap:9px;margin-left:clamp(10px,1.6vw,22px);padding:4px 12px 4px 4px;background:rgba(var(--fg-rgb),.04);border:1px solid var(--line2);border-radius:999px;color:var(--fg);cursor:pointer;font-size:12px;letter-spacing:.04em;transition:border-color .2s,background-color .2s}
 .theme[hidden]{display:none}
-.theme:hover{border-color:var(--ac);color:var(--ac)}
-.theme svg{transition:transform .4s}
-:root[data-theme=light] .theme svg{transform:rotate(180deg)}
-@media (prefers-color-scheme:light){:root:not([data-theme=dark]) .theme svg{transform:rotate(180deg)}}
+.theme:hover{border-color:var(--ac)}
+.theme .track{position:relative;display:inline-flex;align-items:center;justify-content:space-between;width:52px;height:26px;padding:0 6px;border-radius:999px;background:rgba(var(--fg-rgb),.08)}
+.theme svg{position:relative;z-index:1;color:var(--mut);transition:color .3s}
+.theme .knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--ac);transition:transform .3s cubic-bezier(.3,.7,.3,1)}
+.theme[aria-checked=true] .knob{transform:translateX(26px)}
+.theme[aria-checked=true] .moon,.theme[aria-checked=false] .sun{color:var(--bg)}
+.theme .tl{min-width:3.6em;text-align:left}
 .menu{display:none;background:none;border:1px solid var(--line2);color:var(--fg);border-radius:999px;padding:7px 14px;font-size:12px;letter-spacing:.06em;cursor:pointer}
 
 /* ---------- layout ---------- */
@@ -95,6 +98,9 @@ h2 em{color:var(--ac)}
 .at{display:block;font-weight:400;color:var(--mut);font-size:.82em;margin-top:2px}
 .row-c p{margin:10px 0 0;color:var(--body);font-size:15.5px;max-width:42em}
 .row-c b{color:var(--fg);font-weight:600}
+.bul{margin:10px 0 0;padding:0;list-style:none;max-width:42em}
+.bul li{position:relative;padding-left:20px;margin-top:8px;color:var(--body);font-size:15.5px}
+.bul li::before{content:'';position:absolute;left:2px;top:.72em;width:8px;height:1px;background:var(--ac)}
 .row-c p.authors{font-size:13.5px;color:var(--mut)}
 .row-c p.row-l{display:flex;flex-wrap:wrap;gap:4px 22px;margin-top:14px;font-size:12.5px}
 
@@ -132,6 +138,7 @@ h2 em{color:var(--ac)}
   /* With JS: links collapse behind a menu button. */
   .js .menu{display:inline-block}
   .js .theme{margin-left:auto}
+  .theme{padding-right:10px;gap:7px}
   .js .nav nav{position:fixed;top:var(--nav);left:0;right:0;flex-direction:column;gap:0;padding:8px var(--pad) 20px;background:rgba(var(--bg-rgb),.97);border-bottom:1px solid var(--line);
     opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s,transform .2s,visibility 0s .2s}
   .js .nav.open nav{opacity:1;visibility:visible;transform:none;transition:opacity .2s,transform .2s}

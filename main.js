@@ -227,15 +227,15 @@
         // keep each block's progress across re-measures; a block already past the
         // trigger when the page loads starts clean so nothing flickers on reload
         const t = prev ? prev.t : (box.top < H2 * TRIG ? 0 : 1);
-        return { el, L, mid, top: box.top + sy, t, target: t, dur: DUR * (.85 + Math.random() * .3) };
+        return { el, L, mid, top: box.top + sy, t, target: t, dur: DUR * (.85 + Math.random() * .15) };
       });
       sticky.forEach(h => h.style.position = '');
     }
     // Scroll only starts the process; time runs it. As soon as a block's top enters
-    // the viewport it denoises from t = 1 to 0 over ~DUR ms, even if scrolling stops,
+    // the viewport it denoises from t = 1 to 0 over at most DUR ms, even if scrolling stops,
     // so nothing on screen is left in static. Once it is back below the fold it is
     // re-noised the same way, ready to replay.
-    const TRIG = .97, DUR = 1600;
+    const TRIG = .97, DUR = 1000;
     let last = 0;
     function draw(time) {
       queued = false;

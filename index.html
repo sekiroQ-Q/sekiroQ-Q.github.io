@@ -13,11 +13,11 @@
 </head>
 <body>
 <canvas id="field" aria-hidden="true"></canvas>
-<header class="nav"><span class="mono">sekiroQ-Q<span class="c">/</span>diffusion</span>
+<header class="nav"><span class="mono">sekiroQ-Q<span class="c">/</span>latent</span>
 <nav><a href="#research">research</a><a href="#projects">projects</a><a href="#experience">experience</a><a href="#honors">honors</a></nav></header>
 
 <section class="hero" id="top">
-  <p class="mono tag">reverse diffusion · t = T → 0</p>
+  <p class="mono tag">latent space · contrastive embedding</p>
   <h1>Gaurav Kumar</h1>
   <p class="lead">B.Tech in Data Science &amp; Artificial Intelligence @ IIT Roorkee (2024–2028) | Generative AI, Diffusion Distillation &amp; Computer Vision Researcher</p>
   <div class="links">
@@ -26,13 +26,14 @@
     <a href="https://github.com/dsgiitr" target="_blank" rel="noopener">DSG IIT Roorkee · Core Member</a>
   </div>
   <div class="panel mono" id="panel">
-    <div class="eq" id="eq1">x<sub>t</sub> = √ᾱ<sub>t</sub>·x<sub>0</sub> + √(1−ᾱ<sub>t</sub>)·ε</div>
-    <div class="eq" id="eq2">∇<sub>x<sub>t</sub></sub> log p<sub>t</sub>(x<sub>t</sub>)</div>
-    <div class="stats"><span>t = <b id="tv">1000</b></span><span>ᾱ = <b id="av">0.000</b></span><span>SNR = <b id="sv">0.00</b></span></div>
-    <label class="sl"><span>t = 1000</span><input id="t" type="range" min="0" max="1000" value="1000" aria-label="Diffusion timestep t"><span>t = 0</span></label>
-    <button id="play" class="mono">▶ denoise</button>
+    <div class="eq" id="eq1">ℒ = −log e<sup>s(z<sub>i</sub>,z<sub>j</sub>)/τ</sup> / Σ<sub>k</sub> e<sup>s(z<sub>i</sub>,z<sub>k</sub>)/τ</sup></div>
+    <div class="eq" id="eq2">s(u,v) = u<sup>⊤</sup>v / ‖u‖‖v‖</div>
+    <div class="stats"><span>epoch = <b id="ev">0</b></span><span>ℒ<sub>InfoNCE</sub> = <b id="lv">0.000</b></span></div>
+    <div class="stats"><span>query → <b id="qv">hover the space</b></span></div>
+    <label class="sl"><span>init</span><input id="ep" type="range" min="0" max="100" step="0.1" value="0" aria-label="Training epoch"><span>epoch 100</span></label>
+    <button id="play" class="mono">▶ train</button>
   </div>
-  <p class="mono hint">scroll or scrub the slider ↓</p>
+  <p class="mono hint">move your cursor through the embedding space</p>
 </section>
 
 <main>
@@ -69,7 +70,7 @@
 <section id="skills" class="step"><h2><i class="mono">05</i> Skills Matrix</h2>
 <div class="chips mono"><span>PyTorch (Multi-GPU / Distributed)</span><span>Diffusion &amp; Flow Matching</span><span>Deep RL</span><span>Python</span><span>C++</span><span>CUDA</span><span>Hugging Face</span><span>LaTeX/TikZ</span><span>Git</span></div></section>
 </main>
-<footer class="mono">x<sub>0</sub> reached · © 2026 Gaurav Kumar · <a href="https://github.com/sekiroQ-Q">github.com/sekiroQ-Q</a></footer>
+<footer class="mono">converged · © 2026 Gaurav Kumar · <a href="https://github.com/sekiroQ-Q">github.com/sekiroQ-Q</a></footer>
 <script src="main.js"></script>
 </body>
 </html>

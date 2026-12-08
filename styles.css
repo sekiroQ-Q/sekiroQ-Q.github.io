@@ -16,7 +16,7 @@ h1{font:700 clamp(44px,9vw,96px)/1 'Space Grotesk',sans-serif;margin:.2em 0;back
 .links a{border:1px solid var(--line);padding:8px 14px;border-radius:8px;background:rgba(255,255,255,.03);font-size:14px}
 .links a:hover{border-color:var(--cy);text-decoration:none;box-shadow:0 0 18px rgba(34,211,238,.25)}
 .panel{max-width:520px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:rgba(9,10,15,.7);backdrop-filter:blur(8px);font-size:13px}
-.eq{margin:2px 0;transition:color .2s}.eq:first-child{color:var(--vi)}#eq2{color:var(--am)}
+.eq{margin:2px 0;transition:color .2s}.eq:first-child{color:var(--vi)}#eq2{color:var(--am)}.eq sup{font-size:.7em}
 .stats{display:flex;gap:16px;flex-wrap:wrap;color:var(--mut);margin:8px 0}.stats b{color:var(--fg)}
 .sl{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:11px}
 input[type=range]{flex:1;accent-color:var(--cy);min-width:0}

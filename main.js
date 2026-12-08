@@ -155,73 +155,132 @@
   document.documentElement.addEventListener('pointerleave', () => { hasPtr = false; kick(); });
   slider.addEventListener('input', () => { playing = false; $('play').textContent = '▶ train'; setEpoch(+slider.value); kick(); });
   $('play').onclick = () => { if (epoch >= EPOCHS) setEpoch(0); playing = true; $('play').textContent = '… training'; kick(); };
-  RM.addEventListener?.('change', e => { reduce = e.matches; kick(); if (reduce) { for (const b of blocks) b.t = -1; queueDenoise(); } else startDenoise(); });
+  RM.addEventListener?.('change', e => { reduce = e.matches; kick(); dn.refresh(); });
 
-  // Denoising text: each text block's noise level t is tied to where it sits in the
-  // viewport. Near the bottom edge t = 1 (pure noise); as it scrolls up past ~60% of
-  // the viewport t falls to 0 and the clean text is recovered, one character at a time,
-  // each character with its own random denoising threshold. Nothing is touched without
-  // JS or with prefers-reduced-motion, so the text is always readable there.
-  const SEL = 'h2,h3,p,li,.chips>span,.links a';
-  const GLY = 'abcdefghijklmnopqrstuvwxyz0123456789#%&*+=<>/\\░▒▓';
-  const blocks = [];
-  let dnOn = false, dnQueued = false;
-  function prepareText() {
-    document.querySelectorAll('main .step').forEach(sec => sec.querySelectorAll(SEL).forEach(el => {
-      if (el.parentElement.closest(SEL)) return;
-      const tw = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [], words = [];
-      while (tw.nextNode()) if (tw.currentNode.nodeValue.trim()) nodes.push(tw.currentNode);
-      for (const n of nodes) {
-        // screen readers get the clean text; the animated copy is hidden from them
-        const sr = document.createElement('span'), vis = document.createElement('span');
-        sr.className = 'sr'; sr.textContent = n.nodeValue; vis.setAttribute('aria-hidden', 'true');
-        // split after hyphens and slashes too, so the browser keeps those line-break points
-        for (const part of n.nodeValue.split(/(\s+)|(?<=[-\u2013\u2014\/])(?=\S)/)) {
-          if (!part) continue;
-          if (/^\s+$/.test(part)) { vis.append(part); continue; }
-          const w = document.createElement('span'), ch = Array.from(part);
-          w.className = 'w'; w.textContent = part; vis.append(w);
-          words.push({ el: w, ch, r: ch.map(() => Math.random()), cur: part });
-        }
-        n.replaceWith(sr, vis);
+  // Denoising on scroll, as in a diffusion model's forward/reverse process.
+  // Every text block is a clean sample x0. A fixed overlay canvas paints per-pixel
+  // RGB Gaussian noise over the exact line boxes of its text, so what you see is
+  //   x_t = sqrt(ᾱ_t)·x0 + sqrt(1 − ᾱ_t)·ε
+  // with ᾱ_t on a cosine schedule. The timestep t is tied to where the block sits in
+  // the viewport: entering from the bottom it is pure noise (t = 1), and by ~55% of
+  // the way up it has been denoised to x0 (t = 0). Scrolling back re-noises it.
+  // The text itself is never touched, so it stays selectable and readable by
+  // screen readers; without JS or with reduced motion there is no overlay at all.
+  const dn = (() => {
+    const SEL = '.sec-h > *, .row-m, .row-c > *, .honors li, .chips > span, .course, .contact > *';
+    const BOX = '.chips > span, .cta'; // pill-shaped: noise the whole box, not just the glyphs
+    const PX = 2, TILE = 160; // noise "pixel" size in CSS px; tile size in noise pixels
+    const nc = document.createElement('canvas'), ncx = nc.getContext('2d');
+    nc.id = 'noise'; nc.setAttribute('aria-hidden', 'true'); document.body.append(nc);
+    // a few pre-sampled ε tiles, each channel ~ N(0,1), mapped around a dark mean to sit on the page
+    const tiles = [0, 1, 2].map(() => {
+      const t = document.createElement('canvas'); t.width = t.height = TILE;
+      const tc = t.getContext('2d'), img = tc.createImageData(TILE, TILE), d = img.data;
+      for (let i = 0; i < d.length; i += 4) {
+        for (let c = 0; c < 3; c++) d[i + c] = Math.max(0, Math.min(255, 96 + 72 * gaussR()));
+        d[i + 3] = 255;
       }
-      el.classList.add('dn');
-      blocks.push({ el, words, t: -1 });
-    }));
-    // fix each word's width (in em, so it scales with font size) so swapping glyphs never reflows
-    const ws = blocks.flatMap(b => b.words), px = ws.map(w => [w.el.getBoundingClientRect().width, parseFloat(getComputedStyle(w.el).fontSize)]);
-    ws.forEach((w, i) => { w.el.style.width = (px[i][0] / px[i][1]).toFixed(4) + 'em'; });
-  }
-  function denoise(time) {
-    dnQueued = false;
-    const H = innerHeight, tick = Math.floor(time / 70);
-    let busy = false;
-    for (const b of blocks) {
-      const r = b.el.getBoundingClientRect();
-      const t = reduce ? 0 : Math.max(0, Math.min(1, ((r.top + r.bottom) / 2 - H * .6) / (H * .32)));
-      if (t > 0 && t < 1) busy = true;
-      if (t === b.t && (t === 0 || t === 1 || b.tick === tick)) continue;
-      if (!reduce && (r.bottom < -H || r.top > 2 * H)) continue; // far off screen: update when it nears
-      b.t = t; b.tick = tick;
-      b.el.classList.toggle('noisy', t > 0);
-      b.el.style.opacity = (1 - .65 * t).toFixed(3);
-      for (const w of b.words) {
-        let s = '';
-        for (let i = 0; i < w.ch.length; i++) s += w.r[i] < t ? GLY[(Math.random() * GLY.length) | 0] : w.ch[i];
-        if (s !== w.cur) { w.el.textContent = s; w.cur = s; }
-      }
+      tc.putImageData(img, 0, 0);
+      const big = document.createElement('canvas'); big.width = big.height = TILE * PX;
+      const bc = big.getContext('2d'); bc.imageSmoothingEnabled = false; bc.drawImage(t, 0, 0, TILE * PX, TILE * PX);
+      return big;
+    });
+    function gaussR() { return Math.sqrt(-2 * Math.log(Math.random() + 1e-9)) * Math.cos(6.283185 * Math.random()); }
+    let pats = [], blocks = [], on = false, queued = false, W2 = 0, H2 = 0;
+
+    function size() {
+      const r = Math.min(devicePixelRatio || 1, 2); W2 = innerWidth; H2 = innerHeight;
+      nc.width = W2 * r; nc.height = H2 * r; ncx.setTransform(r, 0, 0, r, 0, 0); ncx.imageSmoothingEnabled = false;
+      pats = tiles.map(t => ncx.createPattern(t, 'repeat'));
     }
-    if (busy && !reduce) queueDenoise();
+    // cache each block's line boxes in page coordinates (no layout reads while scrolling)
+    function measure() {
+      const rg = document.createRange(), sy = scrollY;
+      // measure sticky section headers at their natural (unstuck) position
+      const sticky = [...document.querySelectorAll('.sec-h')];
+      sticky.forEach(h => h.style.position = 'static');
+      blocks = [...document.querySelectorAll('main ' + SEL.split(', ').join(', main '))].map(el => {
+        let rs;
+        if (el.matches(BOX)) rs = [el.getBoundingClientRect()];
+        else { rg.selectNodeContents(el); rs = [...rg.getClientRects()]; }
+        const lines = [];
+        for (const r of rs) {
+          if (r.width < 1 || r.height < 1) continue;
+          const l = lines.find(l => r.top < l.b && r.bottom > l.t);
+          if (l) { l.l = Math.min(l.l, r.left); l.r = Math.max(l.r, r.right); l.t = Math.min(l.t, r.top); l.b = Math.max(l.b, r.bottom); }
+          else lines.push({ l: r.left, r: r.right, t: r.top, b: r.bottom });
+        }
+        // snap to the noise grid so the pixels line up between lines
+        const g = v => Math.round(v / PX) * PX;
+        const L = lines.map(l => ({ x: g(l.l - 2), y: g(l.t + sy), w: g(l.r - l.l + 4), h: g(l.b - l.t) }));
+        const box = el.getBoundingClientRect();
+        return { L, mid: (box.top + box.bottom) / 2 + sy };
+      });
+      sticky.forEach(h => h.style.position = '');
+    }
+    const timestep = mid => Math.max(0, Math.min(1, (mid - scrollY - H2 * .55) / (H2 * .4)));
+    function draw(time) {
+      queued = false;
+      ncx.clearRect(0, 0, W2, H2);
+      if (!on || reduce) return;
+      let live = false;
+      const sy = scrollY, k = (time / 45) | 0; // resample ε ~22 times a second, like live static
+      for (let b = 0; b < blocks.length; b++) {
+        const B = blocks[b], t = timestep(B.mid);
+        if (t <= 0) continue;
+        const ab = Math.cos(t * Math.PI / 2) ** 2;          // ᾱ_t, cosine schedule
+        const s = Math.sqrt(ab), n = Math.sqrt(1 - ab);      // signal and noise scales
+        const a = n / (s + n);                               // noise share in the composite
+        let vis = false;
+        for (const r of B.L) {
+          const y = r.y - sy;
+          if (y > H2 || y + r.h < 0) continue;
+          if (!vis) {
+            vis = true; live = true;
+            const p = pats[(k + b) % pats.length], h = (k * 7919 + b * 104729) % (TILE * PX);
+            p.setTransform(new DOMMatrix([1, 0, 0, 1, h - (h % PX), ((h * 3) % (TILE * PX)) - (h % PX)]));
+            ncx.fillStyle = p; ncx.globalAlpha = a;
+          }
+          ncx.fillRect(r.x, y, r.w, r.h);
+        }
+      }
+      ncx.globalAlpha = 1;
+      if (live) queue();
+    }
+    function queue() { if (on && !queued) { queued = true; requestAnimationFrame(draw); } }
+    function start() {
+      if (on) return;
+      on = true; size(); measure(); queue();
+      addEventListener('scroll', queue, { passive: true });
+      addEventListener('resize', () => { size(); measure(); queue(); });
+      new ResizeObserver(() => { measure(); queue(); }).observe(document.querySelector('main'));
+    }
+    return {
+      start,
+      refresh() { if (reduce) { ncx.clearRect(0, 0, W2, H2); } else { start(); queue(); } }
+    };
+  })();
+  // measure line boxes with the real web fonts, not the fallback
+  if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(dn.start);
+  // Nav: border once scrolled, highlight the current section, and on phones a
+  // menu button that opens the links (without JS they simply wrap; see styles.css).
+  const nav = $('nav'), menu = $('menu'), links = [...nav.querySelectorAll('nav a')];
+  menu.hidden = false;
+  const setOpen = o => { nav.classList.toggle('open', o); menu.setAttribute('aria-expanded', o); menu.textContent = o ? 'close' : 'menu'; };
+  menu.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+  links.forEach(a => a.addEventListener('click', () => setOpen(false)));
+  addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setOpen(false); menu.focus(); } });
+  addEventListener('click', e => { if (!nav.contains(e.target)) setOpen(false); });
+  const onScroll = () => nav.classList.toggle('scrolled', scrollY > 8);
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id));
+    }), { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(a => { const t = document.querySelector(a.hash); if (t) io.observe(t); });
   }
-  function queueDenoise() { if (dnOn && !dnQueued) { dnQueued = true; requestAnimationFrame(denoise); } }
-  function startDenoise() {
-    if (dnOn || reduce) return;
-    prepareText(); dnOn = true; queueDenoise();
-    addEventListener('scroll', queueDenoise, { passive: true });
-    addEventListener('resize', queueDenoise);
-  }
-  // measure word widths with the real web fonts, not the fallback
-  if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(startDenoise);
+
   addEventListener('resize', size);
   setEpoch(epoch); size();
   if (playing) $('play').textContent = '… training';

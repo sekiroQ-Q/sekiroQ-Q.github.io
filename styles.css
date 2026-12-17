@@ -70,9 +70,12 @@ h1 em{color:var(--ac)}
 
 .panel{margin:48px 0 0;max-width:460px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:10px;background:rgba(var(--bg-rgb),.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-size:12.5px;line-height:1.6}
 .panel figcaption{color:var(--mut);font-size:11px;letter-spacing:.04em;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
-.panel figcaption span{color:var(--ac);margin-right:8px;text-transform:uppercase;letter-spacing:.12em}
-.eq{color:var(--fg);transition:opacity .2s}#eq2{color:var(--mut)}.eq sup{font-size:.7em}
-.stats{display:flex;gap:6px 18px;flex-wrap:wrap;color:var(--mut);margin:10px 0}.stats b{color:var(--fg);font-weight:500}
+.stats{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 28px;margin:14px 0 16px}
+.stats dt{color:var(--mut);font-size:10.5px;letter-spacing:.06em;margin-bottom:2px}
+.stats dd{margin:0;color:var(--fg);font-weight:500;font-size:14px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats dt sub{line-height:0}
+.stats .q dd{overflow:hidden;text-overflow:ellipsis}
+@media (max-width:520px){.stats{grid-template-columns:auto auto;row-gap:12px}.stats .q{grid-column:1/-1}}
 .ctl{display:flex;align-items:center;gap:14px}
 .sl{flex:1;display:flex;align-items:center;gap:10px;color:var(--mut);font-size:11px;min-width:0}
 input[type=range]{flex:1;accent-color:var(--ac);min-width:0}

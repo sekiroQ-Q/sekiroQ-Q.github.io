@@ -57,12 +57,13 @@ a:hover{color:var(--ac);text-decoration-color:currentColor}
 
 /* ---------- hero ---------- */
 .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding-top:calc(var(--nav) + 40px);padding-bottom:72px}
-.hero-id{display:flex;align-items:center;gap:18px;margin-bottom:28px}
+.hero-id{display:flex;align-items:center;gap:18px;margin-bottom:24px}
 .portrait{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:var(--surf);flex:none}
-h1{font:400 clamp(64px,13vw,168px)/.9 var(--serif);letter-spacing:-.02em;margin:0 0 28px;max-width:10ch}
+h1{font:400 clamp(60px,9.5vw,132px)/.9 var(--serif);letter-spacing:-.02em;margin:0 0 22px;max-width:10ch}
+.tag{font:500 clamp(18px,1.6vw,22px)/1.45 var(--sans);letter-spacing:-.01em;color:var(--fg);max-width:32em;margin:0 0 18px;text-wrap:balance}
 h1 em{color:var(--ac)}
-.lead{max-width:34em;margin:0;color:var(--mut);font-size:clamp(17px,1.6vw,20px);line-height:1.55}
-.lead+.lead{margin-top:.9em}
+.lead{max-width:38em;margin:0;color:var(--mut);font-size:clamp(16px,1.3vw,18px);line-height:1.65;text-wrap:pretty}
+.lead+.lead{margin-top:.75em}
 .links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;margin:28px 0 0;font-size:14px}
 .links a{display:inline-block;padding:4px 0;text-decoration:none;border-bottom:1px solid var(--line2)}
 .links a:hover{border-color:var(--ac)}
@@ -82,6 +83,14 @@ h1 em{color:var(--ac)}
 input[type=range]{flex:1;accent-color:var(--ac);min-width:0}
 button#play{flex:none;background:transparent;color:var(--ac);border:1px solid rgba(var(--ac-rgb),.5);border-radius:999px;padding:5px 12px;cursor:pointer;font-size:12px}
 button#play:hover{background:rgba(var(--ac-rgb),.1)}
+/* Wide screens: the demo panel sits bottom-right, over the point cloud it drives,
+   so the text column can fit the first screen. */
+@media (min-width:1100px){
+  .hero{display:grid;grid-template-columns:minmax(0,1fr) 380px;column-gap:clamp(40px,5vw,72px);align-content:center}
+  .hero>*{grid-column:1}
+  .hero>.panel{grid-column:2;grid-row:1/span 6;align-self:end;margin:0}
+  .lead{max-width:35em}
+}
 .scroll{position:absolute;left:var(--pad);bottom:24px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-decoration:none}
 .scroll:hover{color:var(--fg)}
 

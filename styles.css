@@ -60,7 +60,7 @@ a:hover{color:var(--ac);text-decoration-color:currentColor}
 .hero-id{display:flex;align-items:center;gap:18px;margin-bottom:24px}
 .portrait{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:var(--surf);flex:none}
 h1{font:400 clamp(60px,9.5vw,132px)/.9 var(--serif);letter-spacing:-.02em;margin:0 0 22px;max-width:10ch}
-.tag{font:400 clamp(23px,2.3vw,31px)/1.22 var(--serif);color:var(--fg);max-width:25em;margin:0 0 22px;text-wrap:balance}
+.tag{font:500 clamp(18px,1.6vw,22px)/1.45 var(--sans);letter-spacing:-.01em;color:var(--fg);max-width:32em;margin:0 0 18px;text-wrap:balance}
 h1 em{color:var(--ac)}
 .lead{max-width:38em;margin:0;color:var(--mut);font-size:clamp(16px,1.3vw,18px);line-height:1.65;text-wrap:pretty}
 .lead+.lead{margin-top:.75em}

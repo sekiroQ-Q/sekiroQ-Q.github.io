@@ -62,6 +62,7 @@ a:hover{color:var(--ac);text-decoration-color:currentColor}
 h1{font:400 clamp(64px,13vw,168px)/.9 var(--serif);letter-spacing:-.02em;margin:0 0 28px;max-width:10ch}
 h1 em{color:var(--ac)}
 .lead{max-width:34em;margin:0;color:var(--mut);font-size:clamp(17px,1.6vw,20px);line-height:1.55}
+.lead+.lead{margin-top:.9em}
 .links{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:6px 26px;margin:28px 0 0;font-size:14px}
 .links a{display:inline-block;padding:4px 0;text-decoration:none;border-bottom:1px solid var(--line2)}
 .links a:hover{border-color:var(--ac)}

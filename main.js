@@ -52,7 +52,6 @@
     const p = ease(epoch / EPOCHS);
     $('ev').textContent = Math.round(epoch);
     $('lv').textContent = (Math.log(N) * (1 - p) + .21 * p).toFixed(3);
-    $('eq1').style.opacity = .4 + .6 * p; $('eq2').style.opacity = .35 + .65 * p;
   }
 
   function render(time) {

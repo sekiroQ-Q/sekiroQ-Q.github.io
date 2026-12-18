@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=18">
+<link rel="stylesheet" href="styles.css?v=19">
 <script>
 // Apply a saved theme before first paint; with no saved choice the CSS follows the system.
 (function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.dataset.theme=t}catch(e){}})(document.documentElement)
@@ -98,15 +98,41 @@
   <header class="sec-h">
     <p class="eyebrow mono"><span class="n">02</span> Projects</p>
     <h2>Featured engineering <em>projects</em></h2>
-    <p class="sub">From reinforcement learning to GPUs and satellites.</p>
+    <p class="sub">From reinforcement learning to 3D vision, diffusion and satellites.</p>
   </header>
   <div class="rows">
     <article class="row">
-      <p class="row-m mono"><span class="ml">Aug – Sep 2025</span> <span class="ml">Deep RL · Transformers</span></p>
+      <p class="row-m mono"><span class="ml">Aug – Sep 2025</span> <span class="ml">Python · DRL · Transformers</span></p>
       <div class="row-c">
-        <h3>FusionRL-X</h3>
-        <p>Risk-adjusted Deep RL portfolio framework fusing three specialised PPO agents (Log Return, Differential Sharpe Ratio, Maximum Drawdown) via a Transformer + bilinear asset scoring head. <b>55.45%</b> cumulative return, <b>0.615</b> Sharpe on 29 DJIA stocks (2021–2024), outperforming the Dow Jones Index, MVO and the individual agents.</p>
+        <h3>FusionRL-X: Risk-Adjusted DRL</h3>
+        <ul class="bul">
+          <li>Developed FusionRL-X, a risk-adjusted DRL framework training specialised PPO agents on distinct reward signals (Log Return, DSR and MDD) to address the single-objective limitations of classical models.</li>
+          <li>Architected a Transformer-based fusion module that treats agent weight vectors as implicit market signals, extracting concentration features (HHI, entropy) and cross-agent disagreement via a bilinear asset scoring head.</li>
+          <li>Achieved a <b>55.45%</b> cumulative return and <b>0.615</b> Sharpe Ratio on 29 DJIA constituents (2021–2024), outperforming the Dow Jones Index, Mean-Variance Optimization (MVO) and the individual baseline agents.</li>
+        </ul>
         <p class="row-l mono"><a href="https://drive.google.com/file/d/1JQRUTP2K2S1DV2AioUye-vLslCGfJVfN/view?usp=sharing" target="_blank" rel="noopener">Report ↗</a><a href="https://github.com/SilentAbstractDebugger/FusionRL-X" target="_blank" rel="noopener">GitHub ↗</a></p>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">Sep – Nov 2026</span> <span class="ml">PyTorch · PointMLP · 3D point clouds</span></p>
+      <div class="row-c">
+        <h3>AdaGAM</h3>
+        <ul class="bul">
+          <li>Built AdaGAM, a robust 3D point-cloud classifier that lets PointMLP adapt to corrupted scans (noise, outliers, missing points): a tiny MLP predicts per-neighbourhood scale and shift inside its normalization layers at only <b>+0.11%</b> FLOPs.</li>
+          <li>Boosted severe-outlier accuracy on ModelNet-C (Add-Global, sev. 5) by <b>+8.0</b> pts (34.2% → 42.3%) at <b>93.0%</b> clean accuracy.</li>
+          <li>Ran switch-off ablations showing the module drives the outlier gain but mistakes noise for shape; fixed it with consistency-loss corruption training, lifting jitter accuracy from 46.7% to <b>91.4%</b> with <b>13%</b> lower RmCE than PointMLP.</li>
+        </ul>
+      </div>
+    </article>
+    <article class="row">
+      <p class="row-m mono"><span class="ml">Aug 2025</span> <span class="ml">PyTorch · Stable Diffusion · ControlNet</span></p>
+      <div class="row-c">
+        <h3>Image Interpolation with Diffusion Models</h3>
+        <ul class="bul">
+          <li>Reproduced <i>Interpolating between Images with Diffusion Models</i> (Wang &amp; Golland, 2023): a Stable Diffusion 2.1 pipeline that adds shared noise to the latents of two images, blends them with spherical interpolation and denoises the result to create transitions between images of different styles and content.</li>
+          <li>Integrated per-image textual inversion and OpenPose ControlNet guidance to keep structure and meaning consistent across frames, and ranked candidate frames automatically by CLIP similarity.</li>
+          <li>Found <b>5</b> differences between the paper and the authors' code and made each switchable. Evaluated <b>6</b> methods on <b>19</b> image pairs with FID and perceptual path length, reproducing the paper's ranking of methods on smoothness.</li>
+        </ul>
       </div>
     </article>
     <article class="row">
@@ -115,27 +141,6 @@
         <h3>Satellite LULC &amp; NDVI Pipeline</h3>
         <p>End-to-end 7-class land-use classification pipeline built in a 5-member team, with an NDVI module over Landsat 8/9 multispectral rasters for a 50 km area of interest and 30 m imagery aligned to ESRI 10 m labels. <b>92.13%</b> pixel accuracy, <b>0.823</b> Macro-F1, <b>0.743</b> mIoU, AUC &gt; <b>0.93</b>.</p>
         <p class="row-l mono"><a href="https://github.com/sekiroQ-Q/earth_imaging" target="_blank" rel="noopener">GitHub ↗</a></p>
-      </div>
-    </article>
-    <article class="row">
-      <p class="row-m mono"><span class="ml">Aug 2025</span> <span class="ml">Latent diffusion · ControlNet</span></p>
-      <div class="row-c">
-        <h3>Image Interpolation</h3>
-        <p>Latent diffusion pipeline for high-fidelity transitions between images of different style and content, using textual inversion and ControlNet OpenPose guidance for structural consistency, with CLIP-similarity ranking to pick the best candidates.</p>
-      </div>
-    </article>
-    <article class="row">
-      <p class="row-m mono"><span class="ml">3D point clouds</span> <span class="ml">Interactive demo</span></p>
-      <div class="row-c">
-        <h3>AdaGAM: Adaptive Geometric Affine Module</h3>
-        <p>3D point cloud robustness architecture with an interactive web demo.</p>
-      </div>
-    </article>
-    <article class="row">
-      <p class="row-m mono"><span class="ml">CUDA · C++</span> <span class="ml">OpenMP</span></p>
-      <div class="row-c">
-        <h3>3D CT Reconstruction Engine</h3>
-        <p>SART algorithm in CUDA-accelerated Python (ASTRA Toolbox) and multi-threaded C++ with OpenMP.</p>
       </div>
     </article>
   </div>
@@ -204,6 +209,6 @@
 </main>
 
 <footer class="foot mono"><span>© 2026 Gaurav Kumar</span><span>converged · epoch 100</span><a href="#top">back to top ↑</a></footer>
-<script src="main.js?v=18"></script>
+<script src="main.js?v=19"></script>
 </body>
 </html>

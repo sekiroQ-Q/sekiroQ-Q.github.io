@@ -106,9 +106,9 @@
       <div class="row-c">
         <h3>FusionRL-X: Risk-Adjusted DRL</h3>
         <ul class="bul">
-          <li>Developed FusionRL-X, a risk-adjusted DRL framework training specialised PPO agents on distinct reward signals (Log Return, DSR and MDD) to address the single-objective limitations of classical models.</li>
-          <li>Architected a Transformer-based fusion module that treats agent weight vectors as implicit market signals, extracting concentration features (HHI, entropy) and cross-agent disagreement via a bilinear asset scoring head.</li>
-          <li>Achieved a <b>55.45%</b> cumulative return and <b>0.615</b> Sharpe Ratio on 29 DJIA constituents (2021–2024), outperforming the Dow Jones Index, Mean-Variance Optimization (MVO) and the individual baseline agents.</li>
+          <li>Trained specialised PPO agents on distinct rewards (Log Return, DSR, MDD) to overcome single-objective limits of classical models.</li>
+          <li>Built a Transformer fusion module that reads agent weights as market signals (HHI, entropy, cross-agent disagreement) via a bilinear asset scoring head.</li>
+          <li><b>55.45%</b> cumulative return and <b>0.615</b> Sharpe on 29 DJIA stocks (2021–2024), beating the Dow Jones Index, MVO and each single agent.</li>
         </ul>
         <p class="row-l mono"><a href="https://drive.google.com/file/d/1JQRUTP2K2S1DV2AioUye-vLslCGfJVfN/view?usp=sharing" target="_blank" rel="noopener">Report ↗</a><a href="https://github.com/SilentAbstractDebugger/FusionRL-X" target="_blank" rel="noopener">GitHub ↗</a></p>
       </div>
@@ -118,9 +118,9 @@
       <div class="row-c">
         <h3>AdaGAM</h3>
         <ul class="bul">
-          <li>Built AdaGAM, a robust 3D point-cloud classifier that lets PointMLP adapt to corrupted scans (noise, outliers, missing points): a tiny MLP predicts per-neighbourhood scale and shift inside its normalization layers at only <b>+0.11%</b> FLOPs.</li>
-          <li>Boosted severe-outlier accuracy on ModelNet-C (Add-Global, sev. 5) by <b>+8.0</b> pts (34.2% → 42.3%) at <b>93.0%</b> clean accuracy.</li>
-          <li>Ran switch-off ablations showing the module drives the outlier gain but mistakes noise for shape; fixed it with consistency-loss corruption training, lifting jitter accuracy from 46.7% to <b>91.4%</b> with <b>13%</b> lower RmCE than PointMLP.</li>
+          <li>Robust point-cloud classifier: a tiny MLP predicts per-neighbourhood scale and shift inside PointMLP's normalization layers to handle corrupted scans, at only <b>+0.11%</b> FLOPs.</li>
+          <li><b>+8.0</b> pts on severe outliers in ModelNet-C (34.2% → 42.3%) at <b>93.0%</b> clean accuracy.</li>
+          <li>Ablations showed it mistook noise for shape; consistency-loss training lifted jitter accuracy from 46.7% to <b>91.4%</b>, with <b>13%</b> lower RmCE than PointMLP.</li>
         </ul>
       </div>
     </article>
@@ -129,9 +129,9 @@
       <div class="row-c">
         <h3>Image Interpolation with Diffusion Models</h3>
         <ul class="bul">
-          <li>Reproduced <i>Interpolating between Images with Diffusion Models</i> (Wang &amp; Golland, 2023): a Stable Diffusion 2.1 pipeline that adds shared noise to the latents of two images, blends them with spherical interpolation and denoises the result to create transitions between images of different styles and content.</li>
-          <li>Integrated per-image textual inversion and OpenPose ControlNet guidance to keep structure and meaning consistent across frames, and ranked candidate frames automatically by CLIP similarity.</li>
-          <li>Found <b>5</b> differences between the paper and the authors' code and made each switchable. Evaluated <b>6</b> methods on <b>19</b> image pairs with FID and perceptual path length, reproducing the paper's ranking of methods on smoothness.</li>
+          <li>Reproduced <i>Interpolating between Images with Diffusion Models</i> (Wang &amp; Golland, 2023) on Stable Diffusion 2.1: shared noise, spherical latent blending and denoising for transitions across styles and content.</li>
+          <li>Added textual inversion and OpenPose ControlNet for consistent frames, with CLIP-based ranking of candidates.</li>
+          <li>Made <b>5</b> paper-vs-code differences switchable; evaluated <b>6</b> methods on <b>19</b> pairs (FID, PPL), reproducing the paper's smoothness ranking.</li>
         </ul>
       </div>
     </article>
@@ -139,7 +139,7 @@
       <p class="row-m mono"><span class="ml">Apr – May 2026</span> <span class="ml">CNNs · Landsat 8/9</span></p>
       <div class="row-c">
         <h3>Satellite LULC &amp; NDVI Pipeline</h3>
-        <p>End-to-end 7-class land-use classification pipeline built in a 5-member team, with an NDVI module over Landsat 8/9 multispectral rasters for a 50 km area of interest and 30 m imagery aligned to ESRI 10 m labels. <b>92.13%</b> pixel accuracy, <b>0.823</b> Macro-F1, <b>0.743</b> mIoU, AUC &gt; <b>0.93</b>.</p>
+        <p>7-class land-use classifier with an NDVI module on Landsat 8/9 rasters over a 50 km area, built in a 5-member team. <b>92.13%</b> pixel accuracy, <b>0.823</b> Macro-F1, <b>0.743</b> mIoU, AUC &gt; <b>0.93</b>.</p>
         <p class="row-l mono"><a href="https://github.com/sekiroQ-Q/earth_imaging" target="_blank" rel="noopener">GitHub ↗</a></p>
       </div>
     </article>

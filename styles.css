@@ -91,8 +91,6 @@ button#play:hover{background:rgba(var(--ac-rgb),.1)}
   .hero>.panel{grid-column:2;grid-row:1/span 6;align-self:end;margin:0}
   .lead{max-width:35em}
 }
-.scroll{position:absolute;left:var(--pad);bottom:24px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);text-decoration:none}
-.scroll:hover{color:var(--fg)}
 
 /* ---------- sections ---------- */
 .sec{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:0 clamp(32px,6vw,96px);padding:clamp(72px,11vw,140px) 0 0}
@@ -168,7 +166,6 @@ h2 em{color:var(--ac)}
   h1{margin-bottom:20px}
   .links{gap:4px 20px}
   .panel{margin-top:36px}
-  .scroll{display:none}
   .row{grid-template-columns:1fr;padding:22px 0 24px}
   .row-m .ml{display:inline}
   .row-m .ml+.ml::before{content:'· '}
